@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert common document and data files to Markdown or Python pickle packages.">
+  <title>FileForge - Markdown & Pickle Converter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FileForge home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>FileForge</span>
+    </a>
+    <span class="privacy"><span class="privacy-dot"></span> Private processing</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Simple file transformation</p>
+      <h1>Turn your files into<br><span>Markdown or Pickle.</span></h1>
+      <p class="hero-copy">Upload structured data, spreadsheets, documents, or web content. Preview the normalized Markdown and download the format you need.</p>
+      <div class="format-pills" aria-label="Supported input formats">
+        <span>PDF</span><span>CSV</span><span>JSON</span><span>XML</span><span>Excel</span><span>Text</span><span>HTML</span><span>Markdown</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="converterTitle">
+      <div class="workspace-head">
+        <div>
+          <p class="step">Conversion workspace</p>
+          <h2 id="converterTitle">Configure your output</h2>
+        </div>
+        <span class="limit">Maximum file size: 3 MB</span>
+      </div>
+
+      <form id="convertForm">
+        <div class="selectors">
+          <label>
+            <span>Input format</span>
+            <select id="inputFormat" name="inputFormat">
+              <option value="auto">Auto-detect</option>
+              <option value="markdown">Markdown</option>
+              <option value="text">Plain text</option>
+              <option value="csv">CSV / TSV</option>
+              <option value="json">JSON</option>
+              <option value="xml">XML</option>
+              <option value="excel">Excel</option>
+              <option value="html">HTML</option>
+              <option value="pdf">PDF</option>
+            </select>
+          </label>
+          <div class="arrow" aria-hidden="true">→</div>
+          <label>
+            <span>Output format</span>
+            <select id="outputFormat" name="outputFormat">
+              <option value="markdown">Markdown (.md)</option>
+              <option value="pickle">Python Pickle (.pkl)</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="dropZone" class="drop-zone" for="fileInput">
+          <input id="fileInput" name="file" type="file" accept=".pdf,.md,.markdown,.txt,.log,.csv,.tsv,.json,.xml,.xlsx,.xlsm,.html,.htm" required>
+          <span class="upload-icon">↑</span>
+          <strong id="dropTitle">Drop a file here or click to browse</strong>
+          <span id="fileMeta">PDF, CSV, JSON, XML, XLSX, TXT, HTML, or MD</span>
+        </label>
+
+        <div class="actions">
+          <button id="convertButton" type="submit" disabled>
+            <span>Convert file</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p id="status" class="status" role="status">Choose a file to begin.</p>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="step">Conversion complete</p>
+          <h2 id="outputName">Your output is ready</h2>
+        </div>
+        <a id="downloadLink" class="download" href="#">Download file ↓</a>
+      </div>
+      <div class="preview-head">
+        <span>Markdown preview</span>
+        <span id="resultMeta"></span>
+      </div>
+      <pre id="preview"></pre>
+    </section>
+
+    <section class="notes">
+      <article>
+        <span class="note-icon">MD</span>
+        <div><strong>Readable Markdown</strong><p>Tables, headings, lists, and source structure are preserved where possible.</p></div>
+      </article>
+      <article>
+        <span class="note-icon">PKL</span>
+        <div><strong>Structured Pickle</strong><p>Pickle output includes metadata, normalized Markdown, and extracted source data.</p></div>
+      </article>
+      <article>
+        <span class="note-icon">✓</span>
+        <div><strong>Private by design</strong><p>Files are processed only for conversion and are not retained by the deployed app.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>FileForge <span>•</span> Local file conversion utility</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
